@@ -1,0 +1,1 @@
+require('../www/engine.js');const assert=require('node:assert/strict');assert.equal(MagicEngine.parse('Heavy Metal underground').depth,'underground');assert.equal(MagicEngine.parse('Músicas parecidas com Metallica').artist,'Metallica');console.log('Engine OK');
