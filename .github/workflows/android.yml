@@ -22,15 +22,15 @@ jobs:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - run: sdkmanager --version
       - run: npm install
-      - name: Apply compatible security fixes
-        run: npm audit fix || true
       - run: npm ls tar
       - name: Security audit (full dependency report)
         run: npm audit --json > audit.json || true
       - uses: actions/upload-artifact@v4
         with:
           name: security-audit-0.3.2
-          path: audit.json
+          path: |
+            audit.json
+            package-lock.json
       - name: Independent security gate
         id: security
         continue-on-error: true
