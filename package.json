@@ -1,6 +1,6 @@
 {
   "name": "magic-search-mobile",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "scripts": {
     "test": "node tests/engine.cjs && node tests/catalog.cjs"
