@@ -1,0 +1,15 @@
+{
+  "name": "magic-search-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/engine.cjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.4.3",
+    "@capacitor/android": "7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3"
+  }
+}
