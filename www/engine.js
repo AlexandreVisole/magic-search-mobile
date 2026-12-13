@@ -13,8 +13,8 @@ function parse(input){
  if(/\b(anos|decada|\d{4})\b/.test(n))unsupported.push('época');
  if(/\b(instrumental|instrumentais|sem vocais|poucos vocais)\b/.test(n))unsupported.push('vocais');
  if(/\b(americano|americana|brasileiro|brasileira|idioma)\b/.test(n))unsupported.push('origem/idioma');
- const query=genre||context||raw.replace(/^(?:quero\s+)?(?:descobrir|encontrar|ouvir|buscar)\s+/i,'').replace(/\s+underground$/i,'').trim();
- return {query,artist,depth,unsupported};
+ const activity=/\b(estudar|concentracao|foco)\b/.test(n)?'study':/\b(trabalhar)\b/.test(n)?'work':/\b(dormir)\b/.test(n)?'sleep':/\b(refletir)\b/.test(n)?'reflect':/\b(relaxar)\b/.test(n)?'relax':context; const query=genre||context||activity||raw.replace(/^(?:quero\s+)?(?:descobrir|encontrar|ouvir|buscar)\s+/i,'').replace(/\s+underground$/i,'').trim();
+ return {query,artist,depth,unsupported,activity,genre};
 }
 function rank(candidates,depth,random=Math.random){
  const scored=candidates.map(c=>({c,tie:random(),rank:Number.isFinite(c[2])&&c[2]>0?c[2]:null}));
