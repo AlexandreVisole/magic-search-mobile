@@ -28,11 +28,32 @@ jobs:
         with:
           name: security-audit-0.3.2
           path: audit.json
-      - run: npm test
-      - name: Live API validation before APK
-        run: node tests/live.cjs
-      - name: Block APK on high or critical vulnerabilities
+      - name: Independent security gate
+        id: security
+        continue-on-error: true
         run: npm audit --audit-level=high
+      - name: Unit tests
+        id: unit
+        continue-on-error: true
+        run: npm test
+      - name: API diagnostics
+        id: diagnostics
+        continue-on-error: true
+        env:
+          MAGIC_DIAGNOSTICS: '1'
+        run: node tests/diagnostics.cjs
+      - name: Live API validation before APK
+        id: live
+        continue-on-error: true
+        env:
+          MAGIC_DIAGNOSTICS: '1'
+        run: node tests/live.cjs
+      - name: Enforce technical gates
+        run: |
+          test "${{ steps.security.outcome }}" = success
+          test "${{ steps.unit.outcome }}" = success
+          test "${{ steps.diagnostics.outcome }}" = success
+          test "${{ steps.live.outcome }}" = success
       - name: Require manual quality approval before APK
         run: |
           echo 'Qualitative review required; APK disabled for this validation run.'
