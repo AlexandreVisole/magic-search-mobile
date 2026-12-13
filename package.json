@@ -1,9 +1,9 @@
 {
   "name": "magic-search-mobile",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
-    "test": "node tests/engine.cjs"
+    "test": "node tests/engine.cjs && node tests/catalog.cjs"
   },
   "dependencies": {
     "@capacitor/core": "7.4.3",
