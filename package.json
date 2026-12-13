@@ -3,7 +3,7 @@
   "version": "0.3.2",
   "private": true,
   "scripts": {
-    "test": "node tests/engine.cjs && node tests/catalog.cjs && node tests/resilience.cjs && node tests/hybrid.cjs && node tests/matching.cjs"
+    "test": "node tests/engine.cjs && node tests/catalog.cjs && node tests/resilience.cjs && node tests/hybrid.cjs && node tests/matching.cjs && node tests/intelligence.cjs"
   },
   "dependencies": {
     "@capacitor/core": "7.6.11",
@@ -13,6 +13,6 @@
     "@capacitor/cli": "7.6.11"
   },
   "overrides": {
-    "tar": ">8.0.1 <9"
+    "tar": "8.1.8"
   }
 }
