@@ -3,7 +3,7 @@
   "version": "0.3.2",
   "private": true,
   "scripts": {
-    "test": "node tests/engine.cjs && node tests/catalog.cjs && node tests/resilience.cjs"
+    "test": "node tests/engine.cjs && node tests/catalog.cjs && node tests/resilience.cjs && node tests/hybrid.cjs"
   },
   "dependencies": {
     "@capacitor/core": "7.6.11",
