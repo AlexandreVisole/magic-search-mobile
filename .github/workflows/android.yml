@@ -23,6 +23,8 @@ jobs:
       - run: sdkmanager --version
       - run: npm install
       - run: npm test
+      - name: Live API validation before APK
+        run: node tests/live.cjs
       - run: npx cap add android
       - run: npx cap sync android
       - name: Apply native launcher icon and version
@@ -30,7 +32,7 @@ jobs:
           mkdir -p android/app/src/main/res/drawable
           cp native/magic_icon.xml android/app/src/main/res/drawable/magic_icon.xml
           sed -i 's|@mipmap/ic_launcher_round|@drawable/magic_icon|g; s|@mipmap/ic_launcher|@drawable/magic_icon|g' android/app/src/main/AndroidManifest.xml
-          sed -i 's/versionCode 1$/versionCode 4/; s/versionName "1.0"/versionName "0.3.1"/' android/app/build.gradle
+          sed -i 's/versionCode 1$/versionCode 5/; s/versionName "1.0"/versionName "0.3.2"/' android/app/build.gradle
       - uses: gradle/actions/setup-gradle@v4
       - name: Compile APK with bounded retry for HTTP 429
         run: |
@@ -44,5 +46,5 @@ jobs:
         working-directory: android
       - uses: actions/upload-artifact@v4
         with:
-          name: magic-search-mobile-0.3.1-alpha
+          name: magic-search-mobile-0.3.2-alpha
           path: android/app/build/outputs/apk/debug/app-debug.apk
