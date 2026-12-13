@@ -22,9 +22,21 @@ jobs:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - run: sdkmanager --version
       - run: npm install
+      - name: Security audit (full dependency report)
+        run: npm audit --json > audit.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-audit-0.3.2
+          path: audit.json
       - run: npm test
       - name: Live API validation before APK
         run: node tests/live.cjs
+      - name: Block APK on high or critical vulnerabilities
+        run: npm audit --audit-level=high
+      - name: Require manual quality approval before APK
+        run: |
+          echo 'Qualitative review required; APK disabled for this validation run.'
+          exit 1
       - run: npx cap add android
       - run: npx cap sync android
       - name: Apply native launcher icon and version
