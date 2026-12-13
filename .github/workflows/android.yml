@@ -17,10 +17,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Prepare preinstalled Android SDK
-        run: |
-          sdkmanager --version
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - run: sdkmanager --version
       - run: npm install
       - run: npm test
       - run: npx cap add android
