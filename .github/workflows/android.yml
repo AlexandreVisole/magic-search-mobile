@@ -21,7 +21,7 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - run: sdkmanager --version
-      - run: npm install
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm ls tar
       - name: Security audit (full dependency report)
         run: npm audit --json > audit.json || true
@@ -46,6 +46,7 @@ jobs:
           MAGIC_DIAGNOSTICS: '1'
         run: node tests/diagnostics.cjs
       - name: Live API validation before APK
+        timeout-minutes: 12
         id: live
         continue-on-error: true
         env:
