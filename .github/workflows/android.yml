@@ -34,7 +34,7 @@ jobs:
       - name: Independent security gate
         id: security
         continue-on-error: true
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=low
       - name: Unit tests
         id: unit
         continue-on-error: true
@@ -57,6 +57,11 @@ jobs:
           test "${{ steps.unit.outcome }}" = success
           test "${{ steps.diagnostics.outcome }}" = success
           test "${{ steps.live.outcome }}" = success
+      - name: Validate Capacitor Android setup without APK
+        if: always() && steps.security.outcome == 'success' && steps.unit.outcome == 'success'
+        run: |
+          npx cap add android
+          npx cap sync android
       - name: Require manual quality approval before APK
         run: |
           echo 'Qualitative review required; APK disabled for this validation run.'
